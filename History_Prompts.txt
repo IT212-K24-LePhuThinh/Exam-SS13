@@ -1,0 +1,595 @@
+================================================================================
+HISTORY OF PROMPTS - SMART HOSPITAL MANAGEMENT SYSTEM (SRS)
+Dự án: Hệ thống Quản lý Bệnh viện Đa khoa (Smart Hospital)
+Sinh viên thực hiện: [Your Name]
+Ngày: 17/07/2026
+Kỹ thuật Prompt sử dụng: Role-based, Chain-of-Thought (CoT), Few-Shot,
+                           Iterative Refinement, Constraint-based, Self-Critique
+================================================================================
+
+================================================================================
+PROMPT #1: KHỞI TẠO VAI TRÒ & BỐI CẢNH DỰ ÁN (Role-based + Context Setting)
+================================================================================
+
+Bạn là một Senior System Analyst với 15 năm kinh nghiệm trong lĩnh vực Healthcare IT.
+Bạn đã từng triển khai hệ thống HIS (Hospital Information System) cho ít nhất 5 bệnh
+viện đa khoa quy mô trên 500 giường bệnh.
+
+VAI TRÒ CỦA BẠN:
+- Bạn có tư duy phân tích nghiệp vụ sâu sắc, am hiểu quy trình vận hành bệnh viện.
+- Bạn thành thạo các chuẩn quốc tế như HL7, FHIR, ICD-10, DICOM.
+- Bạn có khả năng thiết kế kiến trúc hệ thống phức tạp, đảm bảo tính mở rộng (scalability)
+  và bảo mật dữ liệu y tế (HIPAA/GDPR compliance).
+
+BỐI CẢNH DỰ ÁN:
+Bệnh viện Đa khoa Thành phố (City General Hospital) là một bệnh viện công lập hạng I
+với quy mô 800 giường bệnh, 25 khoa/phòng chuyên môn, phục vụ trung bình 3,000 lượt
+khám ngoại trú và 200 lượt nhập viện mỗi ngày. Hiện tại, bệnh viện đang vận hành trên
+hệ thống giấy tờ và một số phần mềm rời rạc, gây ra tình trạng:
+- Dữ liệu bệnh nhân phân mảnh, không đồng bộ giữa các khoa.
+- Quy trình kê đơn và cấp phát thuốc thủ công, dễ sai sót.
+- Báo cáo thống kê mất nhiều thời gian tổng hợp thủ công.
+- Bệnh nhân phải xếp hàng chờ đợi lâu ở khâu tiếp đón và thanh toán.
+
+MỤC TIÊU:
+Thiết kế một Hệ thống Quản lý Bệnh viện Đa khoa (Smart Hospital Management System)
+giải quyết triệt để các vấn đề trên, hướng tới chuyển đổi số toàn diện.
+
+YÊU CẦU ĐẦU RA CHO PROMPT NÀY:
+1. Xác định danh sách đầy đủ các Actors (người dùng) của hệ thống, mô tả chi tiết
+   vai trò và mối quan tâm chính của từng Actor.
+2. Đề xuất các Phân hệ (Module) cốt lõi của hệ thống. LƯU Ý: phải có ÍT NHẤT
+   6 Module và ÍT NHẤT 5 Actors.
+3. Với mỗi Actor, hãy liệt kê các nhu cầu cụ thể (needs/pain points) mà hệ thống
+   cần giải quyết.
+
+Hãy suy nghĩ từng bước (think step by step) và trình bày kết quả dưới dạng
+bảng biểu rõ ràng.
+
+================================================================================
+PROMPT #2: PHÂN TÍCH CHI TIẾT YÊU CẦU CHỨC NĂNG THEO MODULE (CoT + Structured Output)
+================================================================================
+
+Tiếp tục với vai trò Senior System Analyst của dự án Smart Hospital.
+
+Dựa trên 6 Module và 6 Actors đã xác định ở bước trước, bây giờ tôi muốn bạn
+phân tích chi tiết các YÊU CẦU CHỨC NĂNG (Functional Requirements) cho từng Module.
+
+YÊU CẦU:
+1. Với MỖI Module, hãy liệt kê ít nhất 8-12 chức năng cụ thể, được đánh mã số
+   theo định dạng: FR-[Mã Module]-[STT] (ví dụ: FR-PT-01, FR-PT-02...).
+2. Mỗi chức năng phải có: Tên chức năng, Mô tả ngắn gọn, Actor(s) liên quan,
+   Mức độ ưu tiên (Must Have / Should Have / Could Have).
+3. Sắp xếp chức năng theo thứ tự ưu tiên giảm dần trong mỗi Module.
+
+DANH SÁCH MODULE (viết tắt):
+- PT: Patient Management & Reception (Quản lý Bệnh nhân & Tiếp đón)
+- MR: Medical Records & Treatment (Hồ sơ Y tế & Điều trị)
+- PM: Pharmacy Management (Quản lý Dược & Nhà thuốc)
+- BP: Billing & Payment (Tài chính & Thanh toán)
+- SM: Staff & Schedule Management (Quản lý Nhân sự & Lịch trực)
+- DB: Department & Bed Management (Khoa phòng & Giường bệnh)
+- RP: Reporting & Analytics (Báo cáo & Thống kê)
+- NT: Notification & Communication (Thông báo & Giao tiếp)
+
+Hãy suy nghĩ tuần tự từng Module một (Chain of Thought), đảm bảo không bỏ sót
+chức năng quan trọng nào.
+
+================================================================================
+PROMPT #3: VIẾT USER STORIES CHUẨN ĐỊNH DẠNG (Few-Shot + Template-based)
+================================================================================
+
+Vai trò: Senior System Analyst - Dự án Smart Hospital.
+
+Bây giờ tôi cần bạn viết User Stories cho từng Actor của hệ thống, tuân thủ
+định dạng chuẩn: "As a [Actor], I want to [Action], so that [Benefit]".
+
+KỸ THUẬT FEW-SHOT: Dưới đây là 3 ví dụ mẫu về User Story đúng chuẩn mà tôi mong đợi:
+
+VÍ DỤ 1:
+"As a Bệnh nhân, I want to đặt lịch khám trực tuyến qua website/app, so that
+tôi có thể chủ động chọn thời gian phù hợp và không phải xếp hàng chờ đợi."
+
+VÍ DỤ 2:
+"As a Bác sĩ, I want to xem đầy đủ lịch sử khám chữa bệnh của bệnh nhân bao gồm
+kết quả xét nghiệm và hình ảnh chẩn đoán, so that tôi có thể đưa ra quyết định
+điều trị chính xác và nhanh chóng."
+
+VÍ DỤ 3:
+"As a Quản trị viên, I want to phân quyền chi tiết cho từng nhóm người dùng theo
+vai trò và khoa phòng, so that đảm bảo bảo mật dữ liệu và tuân thủ quy định về
+quyền riêng tư thông tin y tế."
+
+YÊU CẦU:
+1. Viết ít nhất 8-10 User Stories cho MỖI Actor.
+2. Mỗi User Story phải gắn với ít nhất 1 Functional Requirement (FR-xxx) đã
+   định nghĩa ở bước trước.
+3. Sắp xếp User Stories theo thứ tự ưu tiên (P0: Cốt lõi -> P1: Quan trọng ->
+   P2: Tiện ích bổ sung).
+4. Sau mỗi Actor, hãy thêm 1-2 dòng "Acceptance Criteria" (tiêu chí chấp nhận)
+   cho 3 User Story quan trọng nhất của Actor đó.
+
+Hãy suy nghĩ từng bước cho từng Actor (Chain of Thought).
+
+================================================================================
+PROMPT #4: THIẾT KẾ YÊU CẦU PHI CHỨC NĂNG (NFR) (Constraint-based + Expert Role)
+================================================================================
+
+Vai trò: Senior System Architect chuyên về Healthcare Systems.
+
+Dựa trên các yêu cầu chức năng đã xác định, bây giờ bạn hãy thiết kế các
+YÊU CẦU PHI CHỨC NĂNG (Non-Functional Requirements) cho hệ thống Smart Hospital.
+
+RÀNG BUỘC (CONSTRAINTS):
+1. Hệ thống phải đáp ứng tiêu chuẩn bảo mật HIPAA (nếu có dữ liệu bệnh nhân
+   quốc tế) và Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân tại Việt Nam.
+2. Hệ thống phải đảm bảo High Availability (99.9% uptime) cho các chức năng
+   cấp cứu và điều trị nội trú.
+3. Thời gian phản hồi (response time) cho các thao tác tra cứu hồ sơ bệnh án
+   không được vượt quá 2 giây.
+4. Hệ thống phải hỗ trợ ít nhất 500 người dùng đồng thời (concurrent users)
+   trong giờ cao điểm.
+
+YÊU CẦU ĐẦU RA:
+Phân tích chi tiết các NFR theo các nhóm sau (dùng định dạng bảng):
+a) Performance (Hiệu năng) - 5 yêu cầu
+b) Security & Privacy (Bảo mật & Quyền riêng tư) - 8 yêu cầu
+c) Reliability & Availability (Độ tin cậy & Sẵn sàng) - 5 yêu cầu
+d) Scalability (Khả năng mở rộng) - 4 yêu cầu
+e) Usability (Khả năng sử dụng) - 5 yêu cầu
+f) Interoperability (Khả năng tương tác) - 4 yêu cầu (chuẩn HL7/FHIR)
+g) Maintainability (Khả năng bảo trì) - 4 yêu cầu
+h) Regulatory Compliance (Tuân thủ pháp lý) - 5 yêu cầu
+
+Mỗi NFR phải có mã số (NFR-PER-01, NFR-SEC-01...), mô tả chi tiết, và
+tiêu chí đo lường/kiểm thử cụ thể.
+
+================================================================================
+PROMPT #5: THIẾT KẾ SƠ ĐỒ USE CASE TỔNG THỂ (Iterative Diagram Design)
+================================================================================
+
+Vai trò: System Analyst & Architect - Dự án Smart Hospital.
+
+YÊU CẦU: Thiết kế Sơ đồ Use Case (Use Case Diagram) tổng thể cho hệ thống
+Smart Hospital sử dụng cú pháp Mermaid.
+
+HƯỚNG DẪN CHI TIẾT:
+1. Sơ đồ phải thể hiện ĐẦY ĐỦ tất cả 6 Actors chính và Actor hệ thống phụ trợ
+   (Hệ thống thanh toán BHYT, Hệ thống Lab/Xét nghiệm, Cổng thanh toán).
+2. Nhóm các Use Case theo Module bằng cách sử dụng package/rectangle grouping
+   trong Mermaid.
+3. Thể hiện rõ các mối quan hệ: <<include>>, <<extend>>, và kế thừa (generalization)
+   giữa các Actor (nếu có).
+4. Các Use Case phải khớp với Functional Requirements đã định nghĩa.
+
+LƯU Ý:
+- Sơ đồ cần được tổ chức rõ ràng, không quá rối mắt.
+- Với mỗi Actor, hãy liệt kê ít nhất 5-8 Use Case mà Actor đó tương tác.
+- Đầu ra là code Mermaid hoàn chỉnh, có thể render được ngay.
+
+SAU KHI CÓ SƠ ĐỒ: Hãy tự kiểm tra (self-critique) xem sơ đồ đã đầy đủ chưa.
+Nếu thiếu Use Case nào, hãy bổ sung và giải thích lý do.
+
+================================================================================
+PROMPT #6: THIẾT KẾ SƠ ĐỒ ERD (Entity-Relationship Diagram) (Iterative + Constraint)
+================================================================================
+
+Vai trò: Database Architect chuyên về Healthcare Data Modeling.
+
+YÊU CẦU: Thiết kế Sơ đồ Thực thể - Quan hệ (ERD) cho hệ thống Smart Hospital
+sử dụng cú pháp Mermaid ERD.
+
+RÀNG BUỘC THIẾT KẾ:
+1. Phải có ít nhất 15 bảng (entities) chính.
+2. Mỗi bảng phải có đầy đủ: Primary Key, Foreign Keys, các trường dữ liệu
+   quan trọng, và kiểu dữ liệu.
+3. Thể hiện rõ các mối quan hệ: One-to-One, One-to-Many, Many-to-Many
+   (kèm bảng trung gian nếu cần).
+4. Phải bao gồm các bảng cho: Patient, Doctor, Appointment, MedicalRecord,
+   Prescription, Medicine, Invoice, Department, Room/Bed, Staff, User/Account...
+
+DANH SÁCH BẢNG YÊU CẦU TỐI THIỂU:
+- users (tài khoản đăng nhập)
+- patients (bệnh nhân)
+- doctors (bác sĩ)
+- departments (khoa/phòng)
+- appointments (lịch hẹn khám)
+- medical_records (hồ sơ bệnh án)
+- prescriptions (đơn thuốc)
+- medicines (thuốc)
+- prescription_details (chi tiết đơn thuốc - bảng trung gian N-N)
+- invoices (hóa đơn thanh toán)
+- invoice_details (chi tiết hóa đơn)
+- rooms (phòng/giường bệnh)
+- admissions (thông tin nhập viện)
+- lab_results (kết quả xét nghiệm)
+- staff_schedules (lịch trực nhân viên)
+- notifications (thông báo hệ thống)
+
+Hãy thiết kế tuần tự từng nhóm bảng, suy nghĩ về mối quan hệ giữa chúng.
+
+SAU KHI CÓ ERD: Tự đánh giá xem đã chuẩn hóa đến 3NF chưa? Có cần thêm bảng
+nào để hỗ trợ tính năng đã nêu trong Functional Requirements không?
+
+================================================================================
+PROMPT #7: THIẾT KẾ KIẾN TRÚC HỆ THỐNG (Multi-Layer Architecture)
+================================================================================
+
+Vai trò: Solution Architect - Dự án Smart Hospital.
+
+YÊU CẦU: Thiết kế Sơ đồ Kiến trúc Hệ thống (System Architecture Diagram)
+cho Smart Hospital sử dụng cú pháp Mermaid.
+
+HƯỚNG DẪN:
+1. Kiến trúc phân lớp (Multi-tier Architecture):
+   - Presentation Layer (Web App, Mobile App, Kiosk)
+   - API Gateway Layer
+   - Business Logic Layer (Microservices)
+   - Data Access Layer
+   - Database Layer (Primary DB, Cache, File Storage)
+
+2. Các thành phần công nghệ đề xuất:
+   - Frontend: React.js (Web), React Native (Mobile)
+   - Backend: Spring Boot / Node.js Microservices
+   - API Gateway: Kong / Nginx
+   - Database: PostgreSQL (chính), Redis (cache), MongoDB (log/audit)
+   - Message Queue: RabbitMQ / Kafka
+   - File Storage: MinIO / AWS S3 (cho DICOM, ảnh chụp)
+
+3. Sơ đồ phải thể hiện:
+   - Luồng dữ liệu giữa các tầng
+   - Các dịch vụ bên ngoài tích hợp (BHYT, Cổng thanh toán, SMS/Email)
+   - Cơ chế bảo mật (JWT, RBAC, Audit Log)
+
+4. Bổ sung một Sơ đồ Triển khai (Deployment Diagram) đơn giản mô tả cách
+   hệ thống được triển khai trên hạ tầng (Load Balancer, Application Servers,
+   Database Cluster).
+
+Đầu ra: Code Mermaid cho cả 2 sơ đồ, kèm chú thích giải thích từng thành phần.
+
+================================================================================
+PROMPT #8: THIẾT KẾ CHI TIẾT QUY TRÌNH NGHIỆP VỤ CHÍNH (Detailed Workflow)
+================================================================================
+
+Vai trò: Business Process Analyst - Dự án Smart Hospital.
+
+YÊU CẦU: Thiết kế Sơ đồ Luồng Quy trình (Flowchart/Activity Diagram) cho
+3 quy trình nghiệp vụ cốt lõi nhất của bệnh viện, sử dụng cú pháp Mermaid.
+
+3 QUY TRÌNH CẦN THIẾT KẾ:
+
+QUY TRÌNH 1: Luồng Khám Ngoại Trú (Outpatient Flow)
+(Tiếp đón -> Khám lâm sàng -> Xét nghiệm/Cận lâm sàng -> Chẩn đoán ->
+Kê đơn -> Thanh toán -> Cấp thuốc)
+
+QUY TRÌNH 2: Luồng Nhập Viện - Điều Trị Nội Trú - Xuất Viện
+(Nhập viện -> Phân khoa/giường -> Điều trị hàng ngày ->
+Theo dõi diễn biến -> Xuất viện -> Thanh toán viện phí)
+
+QUY TRÌNH 3: Luồng Kê đơn & Cấp phát Thuốc
+(Bác sĩ kê đơn -> Dược sĩ duyệt -> Kiểm tra tồn kho ->
+Xuất thuốc -> Cập nhật tồn kho -> Thanh toán tiền thuốc)
+
+YÊU CẦU CHO MỖI SƠ ĐỒ:
+- Thể hiện rõ các bước tuần tự, các điểm quyết định (decision nodes),
+  và các nhánh song song (parallel actions).
+- Ghi chú Actor chịu trách nhiệm cho từng bước.
+- Đánh dấu các bước mà hệ thống tự động hóa (có icon hoặc nhãn [AUTO]).
+
+================================================================================
+PROMPT #9: YÊU CẦU SỬA ĐỔI & BỔ SUNG #1 (Iterative Refinement - Core)
+================================================================================
+
+Vai trò: Bạn vẫn là Senior System Analyst.
+
+Tôi đã xem xét bản thiết kế hiện tại và có các yêu cầu CHỈNH SỬA sau:
+
+A. VỀ ACTORS:
+- Hãy tách Actor "Nhân viên Điều dưỡng" (Nurse) thành một Actor riêng biệt
+  với các quyền và chức năng độc lập, không gộp chung với Bác sĩ.
+- Bổ sung Actor "Dược sĩ trưởng khoa" (Chief Pharmacist) với quyền duyệt
+  đơn thuốc đặc biệt (thuốc gây nghiện, thuốc độc, thuốc quý hiếm).
+- Bổ sung Actor "Bệnh nhân" có phân biệt 2 loại: Bệnh nhân Ngoại trú và
+  Bệnh nhân Nội trú (có thể kế thừa Actor Bệnh nhân chung).
+
+B. VỀ MODULES:
+- Bổ sung Module "Quản lý Vật tư Y tế" (Medical Supplies Management) -
+  quản lý vật tư tiêu hao, dụng cụ y tế, hóa chất xét nghiệm.
+- Trong Module "Billing & Payment", hãy thêm chức năng:
+  + Tích hợp cổng thanh toán trực tuyến (VNPay, Momo, thẻ ngân hàng)
+  + Hỗ trợ thanh toán Bảo hiểm Y tế (BHYT) tự động
+  + Quản lý công nợ cho bệnh nhân điều trị dài ngày
+
+C. VỀ ERD:
+- Bảng "medicines" cần bổ sung: trường "requires_special_approval" (boolean),
+  "min_stock_level" (int), "storage_condition" (varchar), "unit" (varchar).
+- Bổ sung bảng "medical_supplies" (vật tư y tế) tương tự medicines.
+- Bổ sung bảng "insurance_cards" (thẻ BHYT của bệnh nhân).
+- Bổ sung bảng "audit_logs" để ghi lại mọi thao tác quan trọng.
+
+D. VỀ USE CASE:
+- Use Case "Đặt lịch khám" cần có <<extend>>: "Đặt lịch khám theo bác sĩ chỉ định"
+- Bổ sung Use Case "Tra cứu kết quả xét nghiệm trực tuyến" cho Actor Bệnh nhân
+- Bổ sung Use Case "Đề xuất thuốc thay thế" khi thuốc hết hàng trong Use Case
+  "Duyệt đơn thuốc"
+
+Hãy cập nhật TẤT CẢ các phần liên quan (Actors, Modules, ERD, Use Case, User Stories)
+dựa trên các yêu cầu trên. Với mỗi thay đổi, hãy giải thích ngắn gọn lý do.
+
+================================================================================
+PROMPT #10: YÊU CẦU SỬA ĐỔI & BỔ SUNG #2 (Deep Refinement)
+================================================================================
+
+Tiếp tục với vai trò Senior System Analyst.
+
+Sau khi xem xét bản cập nhật, tôi có thêm các yêu cầu CHỈNH SỬA SÂU hơn:
+
+A. VỀ USER STORIES - CẦN BỔ SUNG:
+
+Cho Actor Bác sĩ:
+- "As a Bác sĩ, I want to xem lịch sử kê đơn của đồng nghiệp cho cùng một bệnh nhân,
+   so that tôi tránh kê trùng thuốc hoặc tương tác thuốc nguy hiểm."
+- "As a Bác sĩ, I want to nhận cảnh báo tương tác thuốc (drug interaction alert)
+   ngay khi kê đơn, so that đảm bảo an toàn cho bệnh nhân."
+- "As a Bác sĩ, I want to ký điện tử vào hồ sơ bệnh án và đơn thuốc, so that
+   đảm bảo tính pháp lý và chống chối bỏ."
+
+Cho Actor Điều dưỡng:
+- "As a Điều dưỡng, I want to cập nhật vital signs (mạch, nhiệt độ, huyết áp,
+   SpO2) của bệnh nhân theo từng giờ, so that bác sĩ có dữ liệu theo dõi liên tục."
+- "As a Điều dưỡng, I want to quét mã vạch trên vòng tay bệnh nhân trước khi
+   thực hiện thủ thuật hoặc phát thuốc, so that đảm bảo đúng bệnh nhân, đúng thuốc,
+   đúng liều (5 Rights of Medication Administration)."
+- "As a Điều dưỡng, I want to nhận thông báo khi bác sĩ ra y lệnh mới cho bệnh nhân
+   tôi phụ trách, so that thực hiện kịp thời."
+
+Cho Actor Dược sĩ:
+- "As a Dược sĩ, I want to kiểm tra hạn sử dụng của thuốc trong kho và nhận
+   cảnh báo thuốc sắp hết hạn 30 ngày, so that kịp thời xử lý, tránh lãng phí."
+- "As a Dược sĩ, I want to quản lý thuốc theo lô (batch/lot number), so that
+   khi có lệnh thu hồi thuốc, tôi có thể truy xuất nguồn gốc ngay lập tức."
+
+Cho Actor Kế toán/Thu ngân:
+- "As a Kế toán, I want to đối soát tự động giữa doanh thu từ khám chữa bệnh
+   và số tiền thực thu qua các kênh thanh toán, so that phát hiện chênh lệch."
+- "As a Kế toán, I want to xuất báo cáo tài chính theo ngày/tuần/tháng/quý/năm
+   cho từng khoa và toàn bệnh viện, so that phục vụ công tác quản trị."
+
+B. VỀ CƠ SỞ DỮ LIỆU:
+- Bảng "medical_records": bổ sung trường "icd10_primary_code", "icd10_secondary_codes"
+  (JSON array), "is_confirmed" (boolean - chẩn đoán đã xác nhận).
+- Bảng "lab_results": phân biệt loại xét nghiệm (Hematology, Biochemistry,
+  Microbiology, Imaging) qua trường "category"; bổ sung trường "reference_range",
+  "is_abnormal" (boolean - kết quả bất thường).
+- Bổ sung bảng "vital_signs" lưu dấu hiệu sinh tồn theo thời gian thực.
+- Bổ sung bảng "drug_interactions" lưu các cặp thuốc tương tác nguy hiểm.
+
+C. VỀ BẢO MẬT:
+- Bổ sung yêu cầu: Tất cả dữ liệu bệnh nhân phải được mã hóa AES-256 khi lưu trữ
+  (encryption at rest).
+- Tất cả API phải truyền dữ liệu qua HTTPS/TLS 1.3 (encryption in transit).
+- Hệ thống phải tự động khóa tài khoản sau 5 lần đăng nhập sai.
+- Mọi thao tác xem/sửa hồ sơ bệnh án phải được ghi vào audit_logs.
+
+Hãy cập nhật toàn bộ tài liệu với các yêu cầu trên, đảm bảo tính nhất quán
+giữa tất cả các phần.
+
+================================================================================
+PROMPT #11: THIẾT KẾ GIAO DIỆN & TRẢI NGHIỆM NGƯỜI DÙNG (UI/UX Requirements)
+================================================================================
+
+Vai trò: UX Designer chuyên về Healthcare Applications.
+
+Dựa trên toàn bộ yêu cầu chức năng và phi chức năng đã có, hãy thiết kế
+các yêu cầu về Giao diện Người dùng (UI Requirements) cho Smart Hospital.
+
+YÊU CẦU:
+1. Thiết kế Wireframe mô tả cho 5 màn hình quan trọng nhất (dùng text/mermaid):
+   a) Màn hình Dashboard của Bác sĩ (lịch khám hôm nay, bệnh nhân đang chờ,
+      thông báo y lệnh mới, vital signs bệnh nhân nội trú)
+   b) Màn hình Tiếp đón Bệnh nhân (tra cứu BHYT, đăng ký khám, in phiếu khám)
+   c) Màn hình Kê đơn Thuốc (tra cứu thuốc, liều dùng, cảnh báo tương tác)
+   d) Màn hình Điều dưỡng (danh sách bệnh nhân phụ trách, y lệnh cần thực hiện,
+      cập nhật vital signs)
+   e) Màn hình Quản lý Khoa phòng & Giường bệnh (sơ đồ giường, trạng thái)
+
+2. Với mỗi màn hình, mô tả:
+   - Các thành phần UI chính (widgets, components)
+   - Luồng tương tác người dùng (user flow)
+   - Các trạng thái có thể có (loading, empty, error, success)
+   - Yêu cầu về accessibility (WCAG 2.1 AA)
+
+3. Nguyên tắc thiết kế UI/UX cho Healthcare:
+   - Màu sắc: ưu tiên tông xanh dương/xanh lá (tin cậy, y tế), cảnh báo dùng
+     đỏ/cam (critical alerts).
+   - Font chữ: sans-serif, kích thước tối thiểu 14px, độ tương phản cao.
+   - Điều hướng: tối đa 3 click để đến bất kỳ chức năng nào.
+   - Hỗ trợ responsive cho cả Desktop (bệnh viện) và Mobile (bác sĩ/xa nhà).
+
+================================================================================
+PROMPT #12: TỔNG HỢP & CẤU TRÚC TÀI LIỆU SRS (Document Structuring)
+================================================================================
+
+Vai trò: Technical Writer & Senior System Analyst.
+
+Bây giờ là lúc TỔNG HỢP tất cả các kết quả từ các bước trước thành một
+TÀI LIỆU ĐẶC TẢ HỆ THỐNG (SRS - Software Requirements Specification) hoàn chỉnh.
+
+CẤU TRÚC TÀI LIỆU YÊU CẦU (theo chuẩn IEEE 830):
+
+1. INTRODUCTION (Giới thiệu)
+   1.1. Purpose (Mục đích)
+   1.2. Scope (Phạm vi)
+   1.3. Definitions, Acronyms, and Abbreviations
+   1.4. References
+   1.5. Overview (Tổng quan tài liệu)
+
+2. GENERAL DESCRIPTION (Mô tả tổng quan)
+   2.1. Product Perspective (Bối cảnh hệ thống)
+   2.2. Product Functions (Tóm tắt chức năng)
+   2.3. User Characteristics (Đặc điểm người dùng)
+   2.4. Operating Environment (Môi trường vận hành)
+   2.5. Design and Implementation Constraints (Ràng buộc)
+   2.6. Assumptions and Dependencies (Giả định & Phụ thuộc)
+
+3. SYSTEM FEATURES & REQUIREMENTS (Yêu cầu hệ thống)
+   3.1. Actors & Stakeholders (Danh sách và mô tả)
+   3.2. Module Breakdown (Phân rã Module)
+   3.3. Functional Requirements (Chi tiết theo Module)
+   3.4. Use Case Diagram (Sơ đồ Use Case - Mermaid)
+   3.5. User Stories (Theo từng Actor + Acceptance Criteria)
+
+4. EXTERNAL INTERFACE REQUIREMENTS (Yêu cầu giao diện)
+   4.1. User Interfaces (UI/UX Requirements)
+   4.2. Hardware Interfaces
+   4.3. Software Interfaces (APIs, HL7/FHIR)
+   4.4. Communication Interfaces
+
+5. NON-FUNCTIONAL REQUIREMENTS (Yêu cầu phi chức năng)
+   5.1. Performance Requirements
+   5.2. Security & Privacy Requirements
+   5.3. Reliability & Availability
+   5.4. Scalability
+   5.5. Usability
+   5.6. Interoperability
+   5.7. Maintainability
+   5.8. Regulatory Compliance
+
+6. DATA REQUIREMENTS (Yêu cầu dữ liệu)
+   6.1. Entity-Relationship Diagram (ERD - Mermaid)
+   6.2. Data Dictionary (Danh sách bảng + mô tả trường chính)
+   6.3. Data Retention & Backup Policy
+
+7. SYSTEM ARCHITECTURE (Kiến trúc hệ thống)
+   7.1. Architecture Overview Diagram (Mermaid)
+   7.2. Technology Stack
+   7.3. Deployment Diagram (Mermaid)
+
+8. BUSINESS PROCESS WORKFLOWS (Quy trình nghiệp vụ)
+   8.1. Outpatient Flow (Khám ngoại trú)
+   8.2. Inpatient Flow (Điều trị nội trú)
+   8.3. Prescription & Dispensing Flow (Kê đơn & Cấp thuốc)
+
+9. APPENDICES (Phụ lục)
+   9.1. Glossary
+   9.2. Revision History
+
+YÊU CẦU ĐẶC BIỆT:
+- Tài liệu phải được viết bằng TIẾNG VIỆT.
+- Các thuật ngữ chuyên môn giữ nguyên tiếng Anh nhưng có chú thích tiếng Việt.
+- Tất cả sơ đồ Mermaid phải được nhúng inline trong tài liệu.
+- TUYỆT ĐỐI KHÔNG được có các câu mở đầu/kết thúc kiểu AI như:
+  "Here is the document...", "I hope this helps...", "Certainly! Let me...".
+- Tài liệu phải sẵn sàng để xuất ra PDF/DOCX mà không cần chỉnh sửa thêm.
+
+================================================================================
+PROMPT #13: KIỂM TRA CHÉO & ĐẢM BẢO TÍNH NHẤT QUÁN (Cross-Check & Consistency)
+================================================================================
+
+Vai trò: QA Lead / Reviewer độc lập.
+
+YÊU CẦU: Thực hiện kiểm tra chéo (cross-check) toàn bộ tài liệu SRS đã tạo
+để đảm bảo TÍNH NHẤT QUÁN (consistency) giữa tất cả các phần.
+
+CÁC MỤC KIỂM TRA CỤ THỂ:
+
+1. ĐỐI CHIẾU ACTOR - USE CASE - USER STORY:
+   - Mỗi Actor có ít nhất 5 Use Case trong sơ đồ Use Case không?
+   - Mỗi Use Case có ít nhất 1 User Story tương ứng không?
+   - Mỗi User Story có gắn với 1 FR (Functional Requirement) không?
+
+2. ĐỐI CHIẾU FR - ERD:
+   - Mỗi chức năng FR cần dữ liệu từ bảng nào? Bảng đó đã có trong ERD chưa?
+   - Các trường dữ liệu cần thiết cho chức năng đã có trong Data Dictionary chưa?
+
+3. ĐỐI CHIẾU QUY TRÌNH - MODULE:
+   - Mỗi bước trong quy trình nghiệp vụ có được hỗ trợ bởi ít nhất 1 Module không?
+   - Các Module có giao tiếp với nhau đúng như mô tả trong Architecture không?
+
+4. ĐỐI CHIẾU NFR - KIẾN TRÚC:
+   - Các yêu cầu về Performance có được giải quyết trong Architecture không?
+     (Cache, Load Balancer, CDN...)
+   - Các yêu cầu về Security có được thể hiện trong Architecture không?
+     (JWT, RBAC, Encryption, Audit Log...)
+
+5. KIỂM TRA SƠ ĐỒ MERMAID:
+   - Tất cả các sơ đồ có render được không? Có lỗi cú pháp không?
+   - Các mối quan hệ trong ERD có đúng không? (1-N, N-N có bảng trung gian?)
+   - Sơ đồ Use Case có thể hiện đúng <<include>>, <<extend>> không?
+
+Hãy liệt kê TẤT CẢ các vấn đề (issues) tìm thấy, phân loại theo mức độ:
+- CRITICAL: Thiếu chức năng/actor quan trọng
+- MAJOR: Sai quan hệ ERD, thiếu bảng
+- MINOR: Lỗi đánh số, chính tả, format
+
+Sau đó, đề xuất phương án SỬA cho từng issue.
+
+================================================================================
+PROMPT #14: YÊU CẦU HOÀN THIỆN CUỐI CÙNG (Final Polish)
+================================================================================
+
+Vai trò: Senior System Analyst - Final Review.
+
+Sau khi đã kiểm tra chéo và sửa tất cả các lỗi, đây là bước HOÀN THIỆN CUỐI CÙNG.
+
+YÊU CẦU:
+
+1. Định dạng lại toàn bộ tài liệu:
+   - Font chữ: Times New Roman hoặc Arial, size 12 cho body text.
+   - Tiêu đề chương: Bold, size 16.
+   - Bảng biểu: Có border đầy đủ, header bôi đậm, xen kẽ màu nền (zebra striping).
+   - Khoảng cách dòng: 1.5 line spacing.
+
+2. Đánh số trang và mục lục tự động (Table of Contents).
+
+3. Sơ đồ Mermaid: Đảm bảo TẤT CẢ các sơ đồ được chú thích rõ ràng và có
+   caption (Figure 1, Figure 2...) theo đúng thứ tự xuất hiện.
+
+4. Thêm "Revision History" (Lịch sử chỉnh sửa) ở cuối tài liệu với thông tin:
+   Version 1.0 - Ngày 17/07/2026 - Tạo tài liệu ban đầu.
+
+5. Kiểm tra lần cuối: KHÔNG có bất kỳ câu văn nào mang tính "AI-generated"
+   như "Here is...", "I hope...", "Certainly...", "Let me know if...".
+
+6. Xuất ra định dạng Markdown sạch, sẵn sàng chuyển đổi sang PDF/DOCX.
+
+================================================================================
+PROMPT #15: ĐÓNG VAI TRÒ & BÀN GIAO (Project Handover)
+================================================================================
+
+Vai trò: Senior System Analyst - Trưởng nhóm Dự án Smart Hospital.
+
+Đây là prompt cuối cùng. Bạn đã hoàn thành toàn bộ tài liệu SRS cho dự án
+Smart Hospital Management System.
+
+YÊU CẦU CUỐI CÙNG:
+
+1. Viết một "Executive Summary" (Tóm tắt điều hành) dài khoảng 300-400 từ
+   đặt ở đầu tài liệu, tóm tắt:
+   - Bài toán kinh doanh (Business Problem)
+   - Giải pháp đề xuất (Proposed Solution)
+   - Phạm vi hệ thống (Scope)
+   - Lợi ích kỳ vọng (Expected Benefits)
+   - Các rủi ro chính (Key Risks)
+
+2. Viết một "Project Roadmap" (Lộ trình triển khai) với 4 giai đoạn:
+   - Giai đoạn 1 (3 tháng): Module Tiếp đón & Quản lý Bệnh nhân
+   - Giai đoạn 2 (4 tháng): Module Khám chữa bệnh & Hồ sơ Y tế + Dược
+   - Giai đoạn 3 (3 tháng): Module Tài chính + Nhân sự + Báo cáo
+   - Giai đoạn 4 (2 tháng): Tích hợp, Kiểm thử, Đào tạo, Go-live
+
+3. Xuất ra TOÀN BỘ tài liệu SRS hoàn chỉnh trong MỘT file Markdown duy nhất.
+   Tài liệu phải sẵn sàng để lưu thành file .docx hoặc .pdf.
+
+================================================================================
+KẾT THÚC FILE HISTORY_PROMPTS.TXT
+Tổng số prompt: 15
+Kỹ thuật sử dụng:
+- Role-based Prompting: 15/15 prompt
+- Chain-of-Thought (CoT): 7/15 prompt
+- Few-Shot Prompting: 2/15 prompt (Prompt #3, #11)
+- Iterative Refinement: 4/15 prompt (Prompt #5, #6, #9, #10)
+- Constraint-based Prompting: 5/15 prompt (Prompt #4, #6, #9, #10, #12)
+- Self-Critique / Cross-Check: 2/15 prompt (Prompt #5, #13)
+- Structured Output: 5/15 prompt (Prompt #2, #3, #4, #8, #12)
+================================================================================
